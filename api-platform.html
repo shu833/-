@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI API — 联梦跳悦</title>
+<style>
+/* ═══ Reset & Variables ═══ */
+@font-face {
+  font-family: 'RuiZiZongYi';
+  src: url('fonts/锐字云字库综艺简繁.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --void: #000000;
+  --carbon: #080808;
+  --obsidian: #111111;
+  --graphite: #171717;
+  --slate: #242424;
+  --fog: #333333;
+  --ash: #666666;
+  --smoke: #8c8c8c;
+  --silver: #999999;
+  --bone: #cccccc;
+  --paper: #ffffff;
+  --electric: #FFC42C;
+  --brand-blue: #032BAB;
+  --brand-blue-light: #1a3fd4;
+
+  --font-display: 'Inter Tight', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-body: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  --max-width: 1400px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 15px;
+  --radius-pill: 100px;
+  --sidebar-width: 280px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background:
+    radial-gradient(ellipse at 15% 40%, rgba(255, 196, 44, 0.05) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 25%, rgba(3, 43, 171, 0.35) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 75%, rgba(255, 196, 44, 0.07) 0%, transparent 45%),
+    radial-gradient(ellipse at 30% 90%, rgba(3, 43, 171, 0.4) 0%, transparent 50%),
+    linear-gradient(180deg, #04081a 0%, #0b1135 35%, #061345 65%, #021a6e 100%);
+  background-attachment: fixed;
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* ═══ Layout ═══ */
+.page-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: rgba(4, 8, 26, 0.90);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+}
+
+.sidebar-logo {
+  flex-shrink: 0;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.sidebar-logo img { height: 24px; display: block; }
+
+.sidebar-nav-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 0 16px;
+  display: flex;
+  flex-direction: column;
+}
+.sidebar-nav-area::-webkit-scrollbar { width: 3px; }
+.sidebar-nav-area::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.10);
+  border-radius: 4px;
+}
+/* Firefox */
+.sidebar-nav-area {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.10) transparent;
+}
+
+.sidebar-section {
+  padding: 0 12px;
+  margin-bottom: 18px;
+}
+.sidebar-section-title {
+  font-family: 'RuiZiZongYi', var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.55);
+  padding: 0 10px;
+  margin-bottom: 6px;
+  letter-spacing: 0.03em;
+}
+.sidebar-nav {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+  letter-spacing: 0.01em;
+}
+.sidebar-nav a:hover {
+  color: var(--paper);
+  background: rgba(255, 255, 255, 0.06);
+}
+.sidebar-nav a.active {
+  color: var(--paper);
+  background: rgba(3, 43, 171, 0.20);
+}
+.sidebar-nav .nav-icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* Chat section within sidebar */
+.new-chat-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 12px 10px;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(3, 43, 171, 0.20);
+  border: 1px solid rgba(3, 43, 171, 0.30);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+  letter-spacing: 0.01em;
+}
+.new-chat-btn:hover {
+  background: rgba(3, 43, 171, 0.35);
+  border-color: rgba(3, 43, 171, 0.50);
+  box-shadow: 0 4px 16px -6px rgba(3, 43, 171, 0.30);
+}
+
+/* 对话列表项 */
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 12px;
+  margin-bottom: 4px;
+}
+.chat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 12px;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.chat-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.85);
+}
+.chat-item.active {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--paper);
+}
+.chat-item .chat-icon {
+  font-size: 12px;
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+.chat-item.active .chat-icon { opacity: 1; }
+.chat-item .chat-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chat-item .chat-delete {
+  opacity: 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.30);
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 2px 4px;
+  flex-shrink: 0;
+}
+.chat-item:hover .chat-delete { opacity: 1; }
+.chat-item .chat-delete:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.10);
+  border-radius: 4px;
+}
+
+.sidebar-footer {
+  flex-shrink: 0;
+  padding: 10px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+.sidebar-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 8px;
+}
+.sidebar-back:hover {
+  color: var(--paper);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.sidebar-user-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.sidebar-user-btn:hover {
+  color: var(--paper);
+  background: rgba(255, 255, 255, 0.05);
+}
+.sidebar-user-btn .sf-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.status-dot {
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(4, 8, 26, 0.90);
+  flex-shrink: 0;
+}
+.status-dot.offline { background: #9ca3af; }
+.status-dot.online { background: #22c55e; }
+
+/* ── Main Content ── */
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* ── Top Bar ── */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 52px;
+  flex-shrink: 0;
+  background: rgba(4, 8, 26, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.top-bar-title {
+  font-family: 'RuiZiZongYi', var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--paper);
+  letter-spacing: 0.02em;
+}
+.top-bar-model {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.70);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-body);
+}
+.top-bar-model-wrap {
+  position: relative;
+}
+.top-bar-model:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.top-bar-model .model-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--electric);
+  flex-shrink: 0;
+}
+.model-arrow {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.40);
+  transition: transform 0.25s ease;
+  display: inline-block;
+}
+.model-arrow.open {
+  transform: rotate(90deg);
+}
+
+/* Model dropdown */
+.model-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 4px;
+  background: rgba(11, 17, 53, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-sm);
+  min-width: 200px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+  transition: all 0.2s ease;
+  z-index: 60;
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
+}
+.model-dropdown.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.model-dropdown-item {
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.model-dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--paper);
+}
+.model-dropdown-item.active {
+  color: var(--electric);
+  background: rgba(255, 196, 44, 0.06);
+}
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.top-bar-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.50);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.top-bar-btn:hover {
+  color: var(--paper);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ── Chat Area ── */
+.chat-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.chat-area::-webkit-scrollbar { width: 4px; }
+.chat-area::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+}
+
+.chat-messages {
+  width: 100%;
+  max-width: 780px;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Welcome state */
+.welcome-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 24px;
+}
+.welcome-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(3, 43, 171, 0.30), rgba(255, 196, 44, 0.10));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  font-size: 32px;
+}
+.welcome-title {
+  font-family: 'RuiZiZongYi', var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--paper);
+  margin-bottom: 8px;
+}
+.welcome-sub {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 32px;
+  max-width: 480px;
+  line-height: 1.7;
+}
+.welcome-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.welcome-chip {
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.70);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.welcome-chip:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--paper);
+}
+
+/* Messages */
+.message {
+  display: flex;
+  gap: 14px;
+  animation: msgIn 0.35s ease;
+}
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.message.user {
+  flex-direction: row-reverse;
+}
+.message-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+.message.user .message-avatar {
+  background: var(--brand-blue);
+}
+.message.assistant .message-avatar {
+  background: rgba(255, 196, 44, 0.15);
+  border: 1px solid rgba(255, 196, 44, 0.25);
+}
+.message-body {
+  flex: 1;
+  min-width: 0;
+}
+.message.user .message-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.message-text {
+  max-width: 90%;
+  padding: 14px 18px;
+  border-radius: var(--radius-lg);
+  font-size: 13px;
+  line-height: 1.7;
+  word-break: break-word;
+}
+.message.user .message-text {
+  background: var(--brand-blue);
+  color: var(--paper);
+  border-bottom-right-radius: 4px;
+}
+.message.assistant .message-text {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.85);
+  border-bottom-left-radius: 4px;
+}
+
+/* Image results in assistant messages */
+.message-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.message-images img {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.message-images img:hover {
+  transform: scale(1.03);
+}
+
+/* Loading dots */
+.typing-dots {
+  display: flex;
+  gap: 4px;
+  padding: 14px 18px;
+  align-items: center;
+}
+.typing-dots span {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.40);
+  animation: dotPulse 1.4s infinite both;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dotPulse {
+  0%, 60%, 100% { opacity: 0.2; transform: scale(0.8); }
+  30% { opacity: 1; transform: scale(1); }
+}
+
+/* ── Input Area ── */
+.input-area {
+  flex-shrink: 0;
+  padding: 0 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.input-wrapper {
+  width: 100%;
+  max-width: 780px;
+}
+.input-mode-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.input-mode-tab {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.50);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.input-mode-tab:hover {
+  color: rgba(255, 255, 255, 0.80);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.input-mode-tab.active {
+  background: rgba(3, 43, 171, 0.20);
+  border-color: rgba(3, 43, 171, 0.40);
+  color: var(--paper);
+}
+.input-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: var(--radius-lg);
+  padding: 10px 14px;
+  transition: border-color 0.25s;
+}
+.input-row:focus-within {
+  border-color: rgba(3, 43, 171, 0.40);
+  box-shadow: 0 0 0 3px rgba(3, 43, 171, 0.10);
+}
+.input-row textarea {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.6;
+  resize: none;
+  max-height: 160px;
+  min-height: 24px;
+}
+.input-row textarea::placeholder {
+  color: rgba(255, 255, 255, 0.30);
+}
+.send-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--brand-blue);
+  border: none;
+  color: var(--paper);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  font-size: 16px;
+}
+.send-btn:hover {
+  background: var(--brand-blue-light);
+  box-shadow: 0 4px 16px -4px rgba(3, 43, 171, 0.45);
+}
+.send-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.input-hint {
+  text-align: center;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.25);
+  margin-top: 8px;
+}
+
+/* ── API Key Modal ── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 300;
+  background: rgba(0, 0, 0, 0.70);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.modal-overlay.open { opacity: 1; pointer-events: auto; }
+.modal-panel {
+  background: rgba(11, 17, 53, 0.97);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-lg);
+  width: 440px;
+  padding: 32px;
+  transform: translateY(16px);
+  transition: transform 0.3s ease;
+}
+.modal-overlay.open .modal-panel {
+  transform: translateY(0);
+}
+.modal-panel h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.modal-panel .modal-sub {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 20px;
+}
+.modal-panel input {
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-sm);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 12px;
+  outline: none;
+  margin-bottom: 12px;
+  transition: border-color 0.2s;
+}
+.modal-panel input:focus {
+  border-color: var(--brand-blue);
+}
+.modal-btns {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+.modal-btn-cancel {
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.70);
+  font-family: var(--font-body);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.modal-btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.10);
+}
+.modal-btn-confirm {
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-blue);
+  border: none;
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 12px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.modal-btn-confirm:hover { opacity: 0.85; }
+
+/* ── Responsive ── */
+@media (max-width: 720px) {
+  .sidebar {
+    width: 220px;
+  }
+  .main-content {
+    margin-left: 220px;
+  }
+  .chat-messages {
+    max-width: 100%;
+    padding: 0 16px;
+  }
+  .input-area {
+    padding: 0 16px 16px;
+  }
+}
+@media (max-width: 560px) {
+  .sidebar { display: none; }
+  .main-content { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <a href="index.html"><img src="logo.png" alt="联梦跳悦"></a>
+    </div>
+
+    <div class="sidebar-nav-area">
+      <button class="new-chat-btn" onclick="newChat()">
+        + 新对话
+      </button>
+
+      <!-- 对话列表 -->
+      <div class="chat-list" id="chatList">
+        <!-- dynamically filled -->
+      </div>
+
+      <!-- AI智能中枢 -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">AI 智能中枢</div>
+        <ul class="sidebar-nav">
+          <li>
+            <a href="#" class="active" onclick="switchToSection('playground', this)">
+              <span class="nav-icon">🤖</span> AI Playground
+            </a>
+          </li>
+        </ul>
+      </div>
+      <!-- API密钥 -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">API 密钥</div>
+        <ul class="sidebar-nav">
+          <li>
+            <a href="#" onclick="switchToSection('apikey', this)">
+              <span class="nav-icon">🔑</span> 密钥管理
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 使用记录 -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">使用记录</div>
+        <ul class="sidebar-nav">
+          <li>
+            <a href="#" onclick="switchToSection('usage', this)">
+              <span class="nav-icon">📊</span> 调用记录
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 我的订阅 -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">我的订阅</div>
+        <ul class="sidebar-nav">
+          <li>
+            <a href="#" onclick="switchToSection('subscription', this)">
+              <span class="nav-icon">📦</span> 当前套餐
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 充值/订阅 -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">充值 / 订阅</div>
+        <ul class="sidebar-nav">
+          <li>
+            <a href="#" onclick="switchToSection('pricing', this)">
+              <span class="nav-icon">💎</span> 升级方案
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 我的订单 -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">我的订单</div>
+        <ul class="sidebar-nav">
+          <li>
+            <a href="#" onclick="switchToSection('orders', this)">
+              <span class="nav-icon">📋</span> 订单列表
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 兑换 -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">兑换</div>
+        <ul class="sidebar-nav">
+          <li>
+            <a href="#" onclick="switchToSection('redeem', this)">
+              <span class="nav-icon">🎫</span> 兑换码
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="index.html" class="sidebar-back">
+        ← 返回官网首页
+      </a>
+      <div class="sidebar-user-btn" onclick="openApiKeyModal()">
+        <span class="sf-icon">👤</span> 用户登录
+        <span class="status-dot offline"></span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <span class="top-bar-title">AI API Playground</span>
+        <div class="top-bar-model-wrap">
+          <div class="top-bar-model" id="modelSelector" onclick="toggleModelMenu()">
+            <span class="model-dot"></span>
+            <span id="modelName">智能体</span>
+            <span class="model-arrow" id="modelArrow">▶</span>
+          </div>
+          <div class="model-dropdown" id="modelDropdown">
+            <div class="model-dropdown-item active" data-model="agent" onclick="selectModel('agent', '智能体', this)">智能体</div>
+            <div class="model-dropdown-item" data-model="image" onclick="selectModel('image', '文生图 / 图生图', this)">文生图 / 图生图</div>
+            <div class="model-dropdown-item" data-model="video-gen" onclick="selectModel('video-gen', '文生视频 / 图生视频', this)">文生视频 / 图生视频</div>
+            <div class="model-dropdown-item" data-model="video-edit" onclick="selectModel('video-edit', '视频智能剪辑', this)">视频智能剪辑</div>
+            <div class="model-dropdown-item" data-model="drama" onclick="selectModel('drama', 'AI 短剧创作', this)">AI 短剧创作</div>
+          </div>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <button class="top-bar-btn" onclick="clearChat()" title="清空对话">
+          <span style="font-size:14px">🗑</span> 清空
+        </button>
+      </div>
+    </div>
+
+    <!-- Chat Area -->
+    <div class="chat-area" id="chatArea">
+      <div class="welcome-state" id="welcomeState">
+        <div class="welcome-icon">✨</div>
+        <h2 class="welcome-title">AIGC 创作 API</h2>
+        <p class="welcome-sub">
+          基于 SDXL / Flux 架构，提供文生图、视频智能剪辑、海报批量生成等 AI 内容生成能力。
+          输入您的创意 prompt，即刻生成商业级视觉内容。
+        </p>
+        <div class="welcome-actions">
+          <button class="welcome-chip" onclick="sendPreset('生成一张现代科技风产品海报，深蓝渐变背景，金色光效点缀')">🖼 生成海报</button>
+          <button class="welcome-chip" onclick="sendPreset('为一款智能手表生成3张电商主图风格的视觉素材')">⌚ 产品场景图</button>
+          <button class="welcome-chip" onclick="sendPreset('生成一张品牌VI风格的企业宣传主视觉，科技感+大气')">🏢 品牌视觉</button>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <!-- dynamically filled -->
+      </div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="input-area">
+      <div class="input-wrapper">
+        <div class="input-mode-tabs">
+          <button class="input-mode-tab active" data-mode="image" onclick="switchMode('image', this)">🖼 文生图</button>
+          <button class="input-mode-tab" data-mode="video" onclick="switchMode('video', this)">🎬 视频剪辑</button>
+          <button class="input-mode-tab" data-mode="poster" onclick="switchMode('poster', this)">📋 海报生成</button>
+        </div>
+        <div class="input-row">
+          <textarea id="promptInput" rows="1" placeholder="描述你想要生成的视觉内容..." onkeydown="handleInputKey(event)"></textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()" title="发送">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l12-6-6 12-2-6-4-2z" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <div class="input-hint" id="inputHint">文生图模式：输入画面描述，AI 将生成对应视觉素材</div>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<!-- API Key Modal -->
+<div class="modal-overlay" id="apiKeyModal" onclick="closeApiKeyModal(event)">
+  <div class="modal-panel" onclick="event.stopPropagation()">
+    <h3>API Key 管理</h3>
+    <p class="modal-sub">输入您的 API Key 以激活 Playground 全部功能</p>
+    <input type="text" id="apiKeyInput" placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxx">
+    <div class="modal-btns">
+      <button class="modal-btn-cancel" onclick="closeApiKeyModal()">取消</button>
+      <button class="modal-btn-confirm" onclick="saveApiKey()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- Pricing Modal -->
+<div class="modal-overlay" id="pricingModal" onclick="closePricingModal(event)">
+  <div class="modal-panel" style="width:600px;max-height:85vh;overflow-y:auto" onclick="event.stopPropagation()">
+    <h3>用量 &amp; 定价方案</h3>
+    <p class="modal-sub" style="margin-bottom:20px">当前用量：<strong style="color:var(--electric)">0</strong> / 100 次（免费版）</p>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="padding:16px;border-radius:var(--radius-sm);background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08)">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong>免费版</strong><span style="font-family:var(--font-display);font-size:18px;color:var(--electric)">¥0<small style="font-size:11px;color:rgba(255,255,255,0.4)">/月</small></span>
+        </div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.45);margin-top:4px">100 次 API 调用 · 标准分辨率 · 社区支持</div>
+      </div>
+      <div style="padding:16px;border-radius:var(--radius-sm);background:rgba(3,43,171,0.08);border:1px solid rgba(3,43,171,0.25)">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong>专业版 <span style="font-size:10px;background:var(--brand-blue);color:#fff;padding:2px 8px;border-radius:10px">推荐</span></strong><span style="font-family:var(--font-display);font-size:18px;color:var(--electric)">¥2,999<small style="font-size:11px;color:rgba(255,255,255,0.4)">/月</small></span>
+        </div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.45);margin-top:4px">5,000 次 · 4K 输出 · 优先队列 · 品牌定制模型 · 批量生成</div>
+      </div>
+      <div style="padding:16px;border-radius:var(--radius-sm);background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08)">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong>企业版</strong><span style="font-family:var(--font-display);font-size:18px;color:var(--electric)">¥9,999<small style="font-size:11px;color:rgba(255,255,255,0.4)">/月</small></span>
+        </div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.45);margin-top:4px">50,000 次 · 8K+RAW · 7×24 支持 · 私有化部署 · 模型定制 · SLA 99.9%</div>
+      </div>
+    </div>
+    <div style="margin-top:16px;text-align:right">
+      <a href="index.html#contact" style="font-size:12px;color:var(--electric);text-decoration:none">如需升级请联系我们 →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══ State ═══
+const MODELS = ['智能体', '文生图 / 图生图', '文生视频 / 图生视频', '视频智能剪辑', 'AI 短剧创作'];
+let currentModel = 0;
+let currentMode = 'image';
+let chats = [];
+let currentChatId = null;
+
+// Load from localStorage
+function loadChats() {
+  try {
+    const saved = localStorage.getItem('ai_api_chats');
+    if (saved) chats = JSON.parse(saved);
+  } catch(e) { chats = []; }
+  if (chats.length === 0) {
+    // Create default chat
+    chats = [{
+      id: 'chat_' + Date.now(),
+      title: '新的对话',
+      messages: [],
+      modelIdx: 0,
+      createdAt: Date.now()
+    }];
+  }
+}
+function saveChats() {
+  localStorage.setItem('ai_api_chats', JSON.stringify(chats));
+}
+
+// ═══ Render Sidebar ═══
+function renderSidebar() {
+  const list = document.getElementById('chatList');
+  list.innerHTML = chats.map((c, i) => `
+    <div class="chat-item${c.id === currentChatId ? ' active' : ''}" onclick="switchChat('${c.id}')">
+      <span class="chat-icon">💬</span>
+      <span class="chat-title">${escapeHtml(c.title)}</span>
+      <span class="chat-delete" onclick="event.stopPropagation();deleteChat('${c.id}')" title="删除">✕</span>
+    </div>
+  `).join('');
+}
+
+// ═══ Render Messages ═══
+function renderMessages() {
+  const container = document.getElementById('chatMessages');
+  const welcome = document.getElementById('welcomeState');
+  const chat = getCurrentChat();
+  if (!chat || chat.messages.length === 0) {
+    container.innerHTML = '';
+    welcome.style.display = 'flex';
+    return;
+  }
+  welcome.style.display = 'none';
+  container.innerHTML = chat.messages.map(m => {
+    if (m.role === 'user') {
+      return `<div class="message user">
+        <div class="message-avatar">👤</div>
+        <div class="message-body"><div class="message-text">${escapeHtml(m.content)}</div></div>
+      </div>`;
+    }
+    let imagesHtml = '';
+    if (m.images && m.images.length > 0) {
+      imagesHtml = '<div class="message-images">' + m.images.map((src, i) =>
+        `<img src="${src}" alt="生成结果 ${i+1}" onclick="viewImage('${src}')">`
+      ).join('') + '</div>';
+    }
+    return `<div class="message assistant">
+      <div class="message-avatar">🤖</div>
+      <div class="message-body">
+        <div class="message-text">${escapeHtml(m.content)}</div>
+        ${imagesHtml}
+      </div>
+    </div>`;
+  }).join('');
+  // Scroll to bottom
+  requestAnimationFrame(() => {
+    document.getElementById('chatArea').scrollTop = document.getElementById('chatArea').scrollHeight;
+  });
+}
+
+function getCurrentChat() {
+  return chats.find(c => c.id === currentChatId) || null;
+}
+
+// ═══ Chat Management ═══
+function switchChat(id) {
+  currentChatId = id;
+  currentModel = getCurrentChat()?.modelIdx || 0;
+  updateModelUI();
+  renderAll();
+}
+
+function newChat() {
+  const chat = {
+    id: 'chat_' + Date.now(),
+    title: '新的对话',
+    messages: [],
+    modelIdx: currentModel,
+    createdAt: Date.now()
+  };
+  chats.unshift(chat);
+  currentChatId = chat.id;
+  saveChats();
+  renderAll();
+}
+
+function deleteChat(id) {
+  if (chats.length <= 1) return; // Keep at least one
+  chats = chats.filter(c => c.id !== id);
+  if (currentChatId === id) currentChatId = chats[0]?.id || null;
+  saveChats();
+  renderAll();
+}
+
+function clearChat() {
+  const chat = getCurrentChat();
+  if (!chat) return;
+  chat.messages = [];
+  chat.title = '新的对话';
+  saveChats();
+  renderAll();
+}
+
+// ═══ Send Message ═══
+function sendMessage(text) {
+  const input = document.getElementById('promptInput');
+  const content = text || input.value.trim();
+  if (!content) return;
+  input.value = '';
+  input.style.height = 'auto';
+
+  const chat = getCurrentChat();
+  if (!chat) { newChat(); return sendMessage(content); }
+
+  // Add user message
+  chat.messages.push({ role: 'user', content });
+  if (chat.messages.length === 1) {
+    chat.title = content.slice(0, 30) + (content.length > 30 ? '…' : '');
+  }
+  renderAll();
+
+  // Show loading
+  const loadingId = 'loading_' + Date.now();
+  const loadingDiv = document.createElement('div');
+  loadingDiv.id = loadingId;
+  loadingDiv.className = 'message assistant';
+  loadingDiv.innerHTML = '<div class="message-avatar">🤖</div><div class="message-body"><div class="message-text typing-dots"><span></span><span></span><span></span></div></div>';
+  document.getElementById('chatMessages').appendChild(loadingDiv);
+  document.getElementById('chatArea').scrollTop = document.getElementById('chatArea').scrollHeight;
+  document.getElementById('sendBtn').disabled = true;
+  document.getElementById('welcomeState').style.display = 'none';
+
+  // Simulate AI response
+  setTimeout(() => {
+    loadingDiv.remove();
+    const response = generateMockResponse(content, chat.modelIdx);
+    chat.messages.push({ role: 'assistant', ...response });
+    saveChats();
+    renderAll();
+    document.getElementById('sendBtn').disabled = false;
+  }, 1500 + Math.random() * 1500);
+}
+
+function sendPreset(text) {
+  const input = document.getElementById('promptInput');
+  input.value = text;
+  sendMessage();
+}
+
+// ═══ Mock AI Response ═══
+function generateMockResponse(prompt, modelIdx) {
+  const models = [
+    { // 文生图
+      content: `已根据您的描述生成视觉素材。基于 SDXL / Flux 架构定制模型，以下是生成结果：\n\n✅ **Prompt 理解**：${prompt}\n✅ **风格**：brand_commercial 商业视觉\n✅ **尺寸**：1200×628\n✅ **生成数量**：3 张\n\n您可以通过 API 接口获取更多生成结果，支持批量调用和风格微调。`,
+      images: [
+        'https://placehold.co/600x400/0b1135/FFC42C?text=AI+Generated+1',
+        'https://placehold.co/600x400/061345/FFC42C?text=AI+Generated+2',
+        'https://placehold.co/600x400/0b1135/5b8def?text=AI+Generated+3'
+      ]
+    },
+    { // 视频剪辑
+      content: `根据您的描述，AI 视频剪辑引擎已完成分析：\n\n🎬 **智能拆条**：已识别 3 个高光片段\n🎬 **字幕生成**：自动语音识别完成，支持中文 / 英文\n🎬 **多尺寸适配**：已生成 16:9 / 1:1 / 9:16 三个版本\n\n📊 **预估处理时间**：素材总时长 120s → 成片约 45s\n\n> 实际视频剪辑需通过 API 接口上传素材后执行，Playground 演示展示了智能分析流程。`,
+      images: []
+    },
+    { // 海报生成
+      content: `海报批量生成引擎已就绪：\n\n📋 **模板匹配**：根据"${prompt.slice(0, 20)}..."自动匹配品牌 VI 模板\n📋 **生成方案**：已生成 4 个尺寸的变体\n📋 **品牌锁定**：主色调 #032BAB + 强调色 #FFC42C\n\n📐 **生成尺寸**：\n- 1200×628（横版社交分享）\n- 1080×1080（方形信息流）\n- 1080×1920（竖版 Story）\n- 800×1200（电商详情页）`,
+      images: [
+        'https://placehold.co/600x400/0b1135/FFC42C?text=Poster+Variant+1',
+        'https://placehold.co/600x400/061345/e6a800?text=Poster+Variant+2',
+        'https://placehold.co/600x400/0b1135/ffd54f?text=Poster+Variant+3',
+        'https://placehold.co/600x400/061345/aab5e0?text=Poster+Variant+4'
+      ]
+    }
+  ];
+  const model = models[modelIdx] || models[0];
+  const resp = { content: model.content, images: model.images || [] };
+  return resp;
+}
+
+// ═══ Mode & Model Switching ═══
+function switchMode(mode, btn) {
+  currentMode = mode;
+  document.querySelectorAll('.input-mode-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const hints = {
+    image: '文生图模式：输入画面描述，AI 将生成对应视觉素材',
+    video: '视频剪辑模式：描述素材内容和剪辑风格，AI 将分析并规划剪辑方案',
+    poster: '海报生成模式：输入产品信息和风格需求，AI 将批量生成多尺寸海报'
+  };
+  document.getElementById('inputHint').textContent = hints[mode] || hints.image;
+  // Sync model
+  const map = { image: 0, video: 1, poster: 2 };
+  currentModel = map[mode] || 0;
+  updateModelUI();
+}
+
+function cycleModel() {
+  currentModel = (currentModel + 1) % MODELS.length;
+  updateModelUI();
+  // Sync mode tabs
+  const map = { 0: 'image', 1: 'video', 2: 'poster' };
+  currentMode = map[currentModel] || 'image';
+  document.querySelectorAll('.input-mode-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.mode === currentMode);
+  });
+  const hints = {
+    image: '文生图模式：输入画面描述，AI 将生成对应视觉素材',
+    video: '视频剪辑模式：描述素材内容和剪辑风格，AI 将分析并规划剪辑方案',
+    poster: '海报生成模式：输入产品信息和风格需求，AI 将批量生成多尺寸海报'
+  };
+  document.getElementById('inputHint').textContent = hints[currentMode] || hints.image;
+}
+
+// ═══ Model Dropdown ═══
+function toggleModelMenu() {
+  const dropdown = document.getElementById('modelDropdown');
+  const arrow = document.getElementById('modelArrow');
+  dropdown.classList.toggle('open');
+  arrow.classList.toggle('open');
+}
+
+function selectModel(key, label, el) {
+  document.getElementById('modelName').textContent = label;
+  document.querySelectorAll('.model-dropdown-item').forEach(d => d.classList.remove('active'));
+  if (el) el.classList.add('active');
+  // Close dropdown
+  document.getElementById('modelDropdown').classList.remove('open');
+  document.getElementById('modelArrow').classList.remove('open');
+  // Update mode if applicable
+  if (key === 'agent') { currentMode = 'image'; }
+  if (key === 'image') { currentMode = 'image'; }
+  if (key === 'video-gen') { currentMode = 'video'; }
+  if (key === 'video-edit') { currentMode = 'video'; }
+  if (key === 'drama') { currentMode = 'video'; }
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('#modelSelector')) {
+    document.getElementById('modelDropdown').classList.remove('open');
+    document.getElementById('modelArrow').classList.remove('open');
+  }
+});
+
+// ═══ Sidebar Section Navigation ═══
+function switchToSection(section, el) {
+  // Highlight the clicked nav item
+  document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+  if (el) el.classList.add('active');
+
+  // Show the corresponding modal / content
+  const map = {
+    'playground': null,
+    'apikey': openApiKeyModal,
+    'pricing': showPricing
+  };
+  const action = map[section];
+  if (action) action();
+}
+
+function updateModelUI() {
+  document.getElementById('modelName').textContent = MODELS[currentModel];
+}
+
+// ═══ UI Helpers ═══
+function renderAll() {
+  renderSidebar();
+  renderMessages();
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function handleInputKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+  // Auto-resize
+  const ta = e.target;
+  ta.style.height = 'auto';
+  ta.style.height = Math.min(ta.scrollHeight, 160) + 'px';
+}
+
+function viewImage(src) {
+  window.open(src, '_blank');
+}
+
+// ═══ Modals ═══
+function openApiKeyModal() {
+  document.getElementById('apiKeyModal').classList.add('open');
+  const saved = localStorage.getItem('ai_api_key');
+  if (saved) document.getElementById('apiKeyInput').value = saved;
+}
+function closeApiKeyModal(e) {
+  if (e && e.target !== e.currentTarget) return;
+  document.getElementById('apiKeyModal').classList.remove('open');
+}
+function saveApiKey() {
+  const val = document.getElementById('apiKeyInput').value.trim();
+  if (val) {
+    localStorage.setItem('ai_api_key', val);
+    alert('API Key 已保存');
+  }
+  document.getElementById('apiKeyModal').classList.remove('open');
+}
+
+function showPricing() {
+  document.getElementById('pricingModal').classList.add('open');
+}
+function closePricingModal(e) {
+  if (e && e.target !== e.currentTarget) return;
+  document.getElementById('pricingModal').classList.remove('open');
+}
+
+// ═══ Keyboard Shortcuts ═══
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+  }
+});
+
+// ═══ Init ═══
+loadChats();
+currentChatId = chats[0]?.id || null;
+currentModel = getCurrentChat()?.modelIdx || 0;
+
+// Auto-resize textarea
+document.getElementById('promptInput').addEventListener('input', function() {
+  this.style.height = 'auto';
+  this.style.height = Math.min(this.scrollHeight, 160) + 'px';
+});
+
+renderAll();
+</script>
+
+</body>
+</html>
