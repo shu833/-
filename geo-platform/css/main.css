@@ -37,11 +37,11 @@
 
 body {
   background:
-    radial-gradient(ellipse at 15% 40%, rgba(255, 196, 44, 0.05) 0%, transparent 55%),
-    radial-gradient(ellipse at 85% 25%, rgba(3, 43, 171, 0.35) 0%, transparent 50%),
-    radial-gradient(ellipse at 60% 75%, rgba(255, 196, 44, 0.07) 0%, transparent 45%),
-    radial-gradient(ellipse at 30% 90%, rgba(3, 43, 171, 0.4) 0%, transparent 50%),
-    linear-gradient(180deg, #04081a 0%, #0b1135 35%, #061345 65%, #021a6e 100%);
+    radial-gradient(ellipse at 15% 40%, rgba(255, 196, 44, 0.08) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 25%, rgba(3, 43, 171, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 75%, rgba(255, 196, 44, 0.1) 0%, transparent 45%),
+    radial-gradient(ellipse at 30% 90%, rgba(3, 43, 171, 0.35) 0%, transparent 50%),
+    linear-gradient(180deg, #0a0f2c 0%, #111840 35%, #0d1a50 65%, #0a1f7a 100%);
   background-attachment: fixed;
   color: var(--paper);
   font-family: var(--font-body);
@@ -64,10 +64,10 @@ body {
 .sidebar {
   width: var(--sidebar-width);
   height: 100vh;
-  background: rgba(4, 8, 26, 0.85);
+  background: rgba(8, 12, 40, 0.90);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid rgba(255, 255, 255, 0.10);
   display: flex;
   flex-direction: column;
   position: fixed;
@@ -121,7 +121,7 @@ body {
 }
 .sidebar-section-sub {
   font-size: 10px;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.72);
   letter-spacing: 0.03em;
   text-transform: uppercase;
   padding: 0 8px;
@@ -187,8 +187,8 @@ body {
 .sidebar-footer {
   flex-shrink: 0;
   padding: 14px 24px 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgba(4, 8, 26, 0.88);
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(8, 12, 40, 0.88);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -197,21 +197,21 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.85);
   text-decoration: none;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.01em;
   padding: 8px 14px;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
   transition: all 0.25s ease;
 }
 .sidebar-back:hover {
   color: var(--paper);
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
   transform: translateX(-4px);
 }
 .sidebar-back .back-icon {
@@ -296,7 +296,7 @@ body {
 .main-content {
   flex: 1;
   margin-left: var(--sidebar-width);
-  padding: 36px 24px 60px 30px;
+  padding: 108px 24px 60px 30px;
   min-height: 100vh;
   overflow-x: hidden;
 }
@@ -305,14 +305,16 @@ body {
 .top-bar {
   display: flex;
   flex-direction: column;
-  margin: -36px -24px 24px -30px;
-  background: rgba(4, 8, 26, 0.80);
+  margin: 0;
+  background: rgba(8, 14, 50, 0.90);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
   padding: 0;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: var(--sidebar-width);
+  right: 0;
   z-index: 50;
 }
 
@@ -323,7 +325,7 @@ body {
   gap: 16px;
   padding: 10px 20px 10px 14px;
   height: 48px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
   overflow: hidden;
 }
 
@@ -442,7 +444,7 @@ body {
   border-radius: 0;
   font-size: 12px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.50);
+  color: rgba(255, 255, 255, 0.65);
   background: transparent;
   border: none;
   white-space: nowrap;
@@ -451,8 +453,8 @@ body {
   position: relative;
 }
 .tab-item:hover {
-  color: rgba(255, 255, 255, 0.80);
-  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.90);
+  background: rgba(255, 255, 255, 0.06);
 }
 .tab-item.active {
   color: var(--paper);
@@ -514,7 +516,7 @@ body {
   justify-content: center;
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.30);
+  color: rgba(255, 255, 255, 0.50);
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -536,17 +538,17 @@ body {
 }
 
 .stat-card {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.07);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-md);
   padding: 20px;
   transition: background 0.3s, border-color 0.25s, transform 0.3s ease;
 }
 .stat-card:hover {
-  background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
   transform: translateY(-4px);
 }
 .stat-card .stat-top {
@@ -593,12 +595,12 @@ body {
 }
 .stat-card .stat-label {
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(255, 255, 255, 0.78);
   margin-bottom: 2px;
 }
 .stat-card .stat-sub {
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.40);
+  color: rgba(255, 255, 255, 0.58);
 }
 
 /* ── Content Grid ── */
@@ -673,7 +675,7 @@ body {
 .platform-row.header {
   font-size: 11px;
   font-weight: 600;
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.55);
   text-transform: uppercase;
   letter-spacing: 0.03em;
   padding: 8px 8px;
@@ -884,7 +886,7 @@ body {
 }
 .db-cstat-lbl {
   font-size: 10px;
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.55);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin-top: 2px;
@@ -915,7 +917,7 @@ body {
   padding: 10px 12px;
   font-size: 10px;
   font-weight: 600;
-  color: rgba(255,255,255,0.32);
+  color: rgba(255,255,255,0.52);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   background: rgba(11,17,53,0.96);
@@ -952,7 +954,7 @@ body {
 /* ── 收录占比图表 ── */
 .db-section-subtitle {
   font-size: 11px;
-  color: rgba(255,255,255,0.38);
+  color: rgba(255,255,255,0.58);
   margin-bottom: 20px;
   margin-top: -8px;
 }
@@ -1002,7 +1004,7 @@ body {
 }
 .db-donut-sub {
   font-size: 11px;
-  color: rgba(255,255,255,0.38);
+  color: rgba(255,255,255,0.58);
   margin-top: 4px;
   letter-spacing: 0.02em;
 }
@@ -1193,7 +1195,7 @@ body {
   border-color: var(--brand-blue);
   background: rgba(255,255,255,0.08);
 }
-.db-search-input::placeholder { color: rgba(255,255,255,0.30); }
+.db-search-input::placeholder { color: rgba(255,255,255,0.50); }
 .db-table-wrap {
   overflow-x: auto;
 }
@@ -1207,7 +1209,7 @@ body {
   padding: 10px 14px;
   font-size: 10px;
   font-weight: 600;
-  color: rgba(255,255,255,0.32);
+  color: rgba(255,255,255,0.52);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   border-bottom: 1px solid rgba(255,255,255,0.06);
@@ -1230,7 +1232,7 @@ body {
   flex-direction: column;
   align-items: center;
   padding: 48px 0 40px;
-  color: rgba(255,255,255,0.22);
+  color: rgba(255,255,255,0.48);
   font-size: 13px;
 }
 
@@ -1500,7 +1502,7 @@ body {
   }
   .main-content {
     margin-left: 220px;
-    padding: 24px 20px 40px 20px;
+    padding: 100px 20px 40px 20px;
   }
   .stats-row {
     grid-template-columns: 1fr 1fr;
@@ -1515,7 +1517,7 @@ body {
   }
   .main-content {
     margin-left: 200px;
-    padding: 20px 16px 40px;
+    padding: 96px 16px 40px;
   }
   .stats-row {
     grid-template-columns: 1fr;
@@ -1586,7 +1588,7 @@ body {
   border-color: var(--brand-blue);
 }
 .geo-list-filter-input::placeholder {
-  color: rgba(255,255,255,0.28);
+  color: rgba(255,255,255,0.50);
 }
 .geo-list-filter-select {
   cursor: pointer;
@@ -1845,7 +1847,7 @@ body {
   border-color: var(--brand-blue);
 }
 .geo-list-search-input::placeholder {
-  color: rgba(255,255,255,0.28);
+  color: rgba(255,255,255,0.50);
 }
 .geo-list-search-btn {
   display: inline-flex;
@@ -1996,7 +1998,7 @@ body {
   padding: 12px 14px;
   font-size: 11px;
   font-weight: 600;
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.55);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   background: rgba(11,17,53,0.97);
@@ -2200,7 +2202,7 @@ body {
 .task-section-title {
   font-size: 11px;
   font-weight: 600;
-  color: rgba(255,255,255,0.38);
+  color: rgba(255,255,255,0.58);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   margin-bottom: 14px;
@@ -2262,7 +2264,7 @@ body {
 }
 .task-field-input::placeholder,
 .task-field-textarea::placeholder {
-  color: rgba(255,255,255,0.28);
+  color: rgba(255,255,255,0.50);
 }
 .task-field-select {
   cursor: pointer;
@@ -2291,7 +2293,7 @@ body {
 }
 .task-field-hint {
   font-size: 11px;
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.55);
 }
 
 /* 平台多选芯片 */
@@ -2747,7 +2749,7 @@ body {
 }
 .upload-zone-hint {
   font-size: 11px;
-  color: rgba(255,255,255,0.38);
+  color: rgba(255,255,255,0.58);
   line-height: 1.7;
 }
 
@@ -2822,7 +2824,7 @@ body {
   align-items: center;
   justify-content: space-between;
   font-size: 10px;
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.55);
 }
 .template-use-btn {
   padding: 5px 14px;
