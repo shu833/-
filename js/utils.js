@@ -64,7 +64,7 @@ function animateCounters() {
     const suffix = el.dataset.suffix || '';
     const duration = 2000;
     const startTime = performance.now();
-    const isYear = target >= 2000;
+    const isYear = (target >= 2000);
 
     function update(now) {
       const elapsed = now - startTime;
@@ -74,15 +74,15 @@ function animateCounters() {
       const current = Math.floor(eased * target);
 
       if (isYear) {
-        el.textContent = current;
+        el.innerHTML = current + '<span class="stat-suffix">' + suffix + '</span>';
       } else {
-        el.textContent = current + suffix;
+        el.innerHTML = '<span class="stat-num-main">' + current + '</span><span class="stat-suffix">' + suffix + '</span>';
       }
 
       if (progress < 1) {
         requestAnimationFrame(update);
       } else {
-        el.textContent = isYear ? target : target + suffix;
+        el.innerHTML = isYear ? (target + '<span class="stat-suffix">' + suffix + '</span>') : ('<span class="stat-num-main">' + target + '</span><span class="stat-suffix">' + suffix + '</span>');
       }
     }
 

@@ -502,7 +502,7 @@ function renderPlatformTable(container) {
     const tr = document.createElement('tr');
     tr.innerHTML =
       '<td><div class="db-plat-cell">' +
-      '<img class="db-plat-img" src="../素材/GEO二级页面/logo/' + p.logo + '" alt="' + p.name + '" onerror="this.style.display=\'none\'">' +
+      '<img class="db-plat-img" src="../GEO二级页面/logo/' + p.logo + '" alt="' + p.name + '" onerror="this.style.display=\'none\'">' +
       '<span class="db-plat-name">' + p.name + '</span></div></td>' +
       '<td>0</td><td>0</td><td>0%</td><td>0</td>';
     tbody.appendChild(tr);

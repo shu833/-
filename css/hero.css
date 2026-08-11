@@ -155,14 +155,20 @@
   padding: 10px 22px; border-radius: var(--radius-pill);
   font-size: 13px; font-weight: 500; text-decoration: none;
   border: none; cursor: pointer;
+  transition: background 0.25s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s;
+}
+.btn-primary:hover {
+  background: #0435d9;
+  box-shadow: 0 8px 24px -6px rgba(3, 43, 171, 0.4);
 }
 .btn-ghost {
   background: transparent; color: var(--paper);
   padding: 10px 22px; border-radius: var(--radius-pill);
   font-size: 13px; font-weight: 500; text-decoration: none;
   border: 1px solid rgba(255,255,255,0.18); cursor: pointer;
+  transition: border-color 0.25s, background 0.25s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.btn-ghost:hover { border-color: rgba(255,255,255,0.4); }
+.btn-ghost:hover { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.04); }
 
 /* ── Trust Logo Strip ── */
 .trust-strip {

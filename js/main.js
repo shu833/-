@@ -1,4 +1,40 @@
 ﻿
+// ── 汉堡菜单 ──
+(function() {
+  var hamburger = document.getElementById('navHamburger');
+  var navLinks = document.getElementById('navLinks');
+  if (hamburger && navLinks) {
+    hamburger.addEventListener('click', function() {
+      hamburger.classList.toggle('open');
+      navLinks.classList.toggle('open');
+      document.body.classList.toggle('nav-open');
+    });
+    // 移动端下拉菜单
+    var dropdowns = navLinks.querySelectorAll('.nav-dropdown');
+    dropdowns.forEach(function(dd) {
+      var trigger = dd.querySelector('.nav-dropdown-trigger');
+      if (trigger) {
+        trigger.addEventListener('click', function(e) {
+          if (window.innerWidth <= 960) {
+            e.preventDefault();
+            dd.classList.toggle('open');
+          }
+        });
+      }
+    });
+    // 点击链接关闭菜单
+    navLinks.querySelectorAll('a').forEach(function(a) {
+      a.addEventListener('click', function() {
+        if (window.innerWidth <= 960) {
+          hamburger.classList.remove('open');
+          navLinks.classList.remove('open');
+          document.body.classList.remove('nav-open');
+        }
+      });
+    });
+  }
+})();
+
 // Carousel (data-driven)
 const carousels = {};
 function initCarousel(carouselId, trackId, counterId, dotsId) {

@@ -21,7 +21,7 @@ const portfolio = [
   ]},
   { type: 'gallery', cat: 'image', title: 'TikTok', cover: 'TikTok/1.1-1910_1000.png', gallery: [
     'TikTok/1.1-1910_1000.png',
-    'TikTok/1.2-1910_1000.png',
+    'TikTok/1.12-1910_1000.png',
     'TikTok/2.1.png',
     'TikTok/2.2.jpg',
     'TikTok/2.3.jpg',

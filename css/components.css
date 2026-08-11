@@ -88,6 +88,22 @@
   pointer-events: none;
 }
 .service-img img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 公司介绍卡片：主标题覆盖在图片底部 */
+.service-img-text {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  padding: 40px 20px 12px;
+}
+.services-grid .service-card .service-img-text h3,
+.service-img-text h3 {
+  font-family: 'RuiZiZongYi', var(--font-display);
+  font-size: 22px; font-weight: 400; letter-spacing: 0.02em;
+  color: var(--electric);
+  margin: 0;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
 .services-grid .service-card {
   padding: 24px;
   display: block;
@@ -100,29 +116,32 @@
 
 .services-grid .service-card h3 {
   font-family: var(--font-display);
-  font-size: 17px; font-weight: 700; letter-spacing: -0.02em;
-  margin-bottom: 2px;
-  color: var(--electric);
+  font-size: 20px; font-weight: 700; letter-spacing: -0.02em;
+  margin-top: -14px; margin-bottom: 6px;
+  color: var(--paper);
   text-align: center;
+  position: relative; z-index: 5;
 }
 .service-card p { font-size: 11px; color: rgba(255, 255, 255, 0.60); line-height: 1.5; }
+/* 公司介绍卡片副标题 — 用高优先级确保不被 .service-card p 覆盖 */
+.services-grid .service-subtitle,
 .service-subtitle {
-  font-size: 10px; font-weight: 600; color: var(--electric) !important;
-  letter-spacing: 0.03em; text-transform: uppercase;
-  margin-bottom: 6px;
+  font-size: 18px !important; font-weight: 600; color: var(--paper);
+  letter-spacing: 0.02em;
+  margin-top: 4px; margin-bottom: 14px;
   text-align: center;
 }
 .service-list {
   list-style: none; padding: 0;
   font-size: 11px; color: rgba(255, 255, 255, 0.60); line-height: 1.5;
 }
-.service-list li { font-size: 11px; color: rgba(255, 255, 255, 0.60); line-height: 1.5; margin-bottom: 3px; padding-left: 12px; position: relative; }
+.service-list li { font-size: 11px; color: rgba(255, 255, 255, 0.65); line-height: 1.5; margin-bottom: 3px; padding-left: 14px; position: relative; }
 .service-list li::before {
   content: ''; position: absolute; left: 0; top: 6px;
   width: 3px; height: 3px; border-radius: 50%;
   background: var(--electric);
 }
-.service-list li strong { color: var(--bone); font-weight: 600; }
+.service-list li strong { color: var(--electric); font-weight: 700; }
 
 .service-card h3 {
   font-family: var(--font-display);
@@ -476,6 +495,7 @@
 /* ── Filter pills ── */
 .filter-bar {
   display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px;
+  align-items: center;
 }
 .filter-pill {
   background: rgba(255, 255, 255, 0.03);

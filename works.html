@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="logo网页角标-64.png" type="image/png">
+<title>精选案例 — 联梦跳悦文化传媒</title>
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+<style>
+  .works-page { padding: 100px 48px 80px; max-width: var(--max-width); margin: 0 auto; }
+
+  .nav-tagline {
+    font-family: 'RuiZiZongYi', var(--font-display);
+    font-size: 13px; font-weight: 400; letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.22);
+    margin: 0 auto 0 24px;
+  }
+  @media (max-width: 960px) { .nav-tagline { display: none; } }
+
+  .works-back-bar {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius-pill);
+    padding: 6px 16px; margin-bottom: 32px;
+    color: rgba(255,255,255,0.45); font-size: 11px; text-decoration: none;
+    letter-spacing: 0.04em; transition: all 0.3s;
+  }
+  .works-back-bar:hover {
+    color: var(--paper); border-color: rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.06);
+  }
+  .works-back-bar svg { width: 12px; height: 12px; opacity: 0.5; transition: opacity 0.3s; }
+  .works-back-bar:hover svg { opacity: 1; }
+
+  .works-hero { margin-bottom: 40px; }
+  .works-hero h1 {
+    font-family: 'RuiZiZongYi', var(--font-display);
+    font-size: 56px; font-weight: 400; letter-spacing: 0.06em; line-height: 1.05;
+    color: var(--paper); margin: 0 0 16px;
+  }
+  .works-hero h1 em { font-style: normal; color: var(--electric); }
+
+  .works-tabs {
+    display: flex; gap: 28px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 40px;
+  }
+  .works-tab {
+    background: none; border: none; color: rgba(255,255,255,0.25);
+    font-size: 12px; font-weight: 500; letter-spacing: 0.06em;
+    padding: 0 0 12px; cursor: pointer; position: relative;
+    transition: color 0.3s;
+  }
+  .works-tab:hover { color: rgba(255,255,255,0.55); }
+  .works-tab.active { color: var(--electric); }
+  .works-tab.active::after {
+    content: ''; position: absolute; bottom: -1px; left: 0; right: 0;
+    height: 2px; background: var(--electric); border-radius: 1px 1px 0 0;
+  }
+  .works-tab-count { font-size: 11px; margin-left: 3px; opacity: 0.5; }
+
+  /* Grid */
+  .works-grid { display: flex; flex-direction: column; gap: 72px; }
+  .works-section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.18); text-transform: uppercase;
+    margin-bottom: 28px; padding-left: 4px;
+  }
+  .works-card-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+  /* Card */
+  .work-card {
+    border-radius: var(--radius-md); overflow: hidden;
+    cursor: pointer; position: relative;
+    display: flex; flex-direction: column;
+    transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+                box-shadow 0.5s ease;
+  }
+  .work-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 56px -20px rgba(0,0,0,0.6),
+                0 0 0 1px rgba(255,196,44,0.12);
+  }
+  .work-card-img-wrap {
+    position: relative; overflow: hidden;
+    aspect-ratio: 16/10; flex-shrink: 0;
+    background: rgba(255,255,255,0.03);
+  }
+  .work-card-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.6s ease;
+  }
+  .work-card:hover .work-card-img-wrap img { transform: scale(1.06); }
+  .work-card-img-text {
+    position: absolute; inset: auto 0 0 0; z-index: 2;
+    padding: 56px 24px 22px; pointer-events: none;
+  }
+  .work-card-img-text::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, transparent 0%, rgba(4,8,26,0.5) 40%, rgba(4,8,26,0.88) 100%);
+  }
+  .work-card-img-text h3 {
+    font-family: 'RuiZiZongYi', var(--font-display);
+    font-size: 22px; font-weight: 400; letter-spacing: 0.04em;
+    color: var(--electric); margin: 0 0 6px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+  }
+  .work-card-img-text .work-card-sub {
+    font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.75);
+    letter-spacing: 0.02em;
+  }
+  .work-card-badge {
+    position: absolute; top: 12px; right: 12px; z-index: 3;
+    background: rgba(0,0,0,0.50); backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #fff; font-size: 11px; padding: 5px 12px;
+    border-radius: var(--radius-pill); pointer-events: none;
+    letter-spacing: 0.05em; font-weight: 500;
+  }
+
+  /* 弹窗 */
+  .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.90); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 1000; align-items: center; justify-content: center; }
+  .overlay.open { display: flex; }
+  .overlay-panel { position: relative; border-radius: 12px; }
+  .overlay-close { position: absolute; top: -44px; right: 0; background: none; border: none; color: rgba(255,255,255,0.45); font-size: 22px; cursor: pointer; transition: color 0.2s; }
+  .overlay-close:hover { color: #fff; }
+  .overlay-panel iframe { width: 82vw; height: 82vh; border: none; border-radius: 14px; }
+  .overlay-panel img { max-width: 80vw; max-height: 80vh; border-radius: 14px; object-fit: contain; border: 1px solid rgba(255,255,255,0.05); }
+  .gallery-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.10); color: #fff; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; font-size: 20px; display: flex; align-items: center; justify-content: center; transition: all 0.25s; }
+  .gallery-nav-btn:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.22); }
+  .gallery-nav-btn.prev { left: -64px; }
+  .gallery-nav-btn.next { right: -64px; }
+  .gallery-counter { text-align: center; color: rgba(255,255,255,0.40); font-size: 12px; margin-top: 14px; letter-spacing: 0.06em; }
+  .empty-state { text-align: center; color: rgba(255,255,255,0.15); padding: 120px 0; font-size: 14px; letter-spacing: 0.06em; }
+
+  @media (max-width: 960px) {
+    .works-card-row { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .works-hero h1 { font-size: 48px; }
+    .overlay-panel iframe { width: 95vw; height: 56vw; }
+    .gallery-nav-btn.prev { left: 8px; }
+    .gallery-nav-btn.next { right: 8px; }
+  }
+  @media (max-width: 600px) {
+    .works-card-row { grid-template-columns: 1fr; }
+    .works-hero h1 { font-size: 36px; }
+    .works-page { padding: 80px 20px 60px; }
+    .overlay-panel img { max-width: 95vw; max-height: 70vh; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="logo.png" alt="联梦跳悦"></a>
+    <span class="nav-tagline">每一帧皆是热爱</span>
+    <a href="index.html#contact" class="nav-cta">合作咨询</a>
+  </div>
+</nav>
+
+<section class="works-page">
+  <a href="index.html" class="works-back-bar">
+    <svg viewBox="0 0 14 14" fill="none"><path d="M9 3L5 7l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    返回首页
+  </a>
+
+  <div class="works-hero">
+    <h1>精选<em>案例</em></h1>
+    <div class="works-tabs" id="worksTabs">
+      <button class="works-tab active" data-filter="all">全部<span class="works-tab-count">12</span></button>
+      <button class="works-tab" data-filter="video">视频<span class="works-tab-count">5</span></button>
+      <button class="works-tab" data-filter="image">平面<span class="works-tab-count">7</span></button>
+    </div>
+  </div>
+
+  <div class="works-grid" id="worksGrid"></div>
+</section>
+
+<div class="overlay" id="videoOverlay" onclick="closeVideoOverlay(event)">
+  <div class="overlay-panel" onclick="event.stopPropagation()">
+    <button class="overlay-close" onclick="closeVideoOverlay()">✕</button>
+    <iframe id="videoFrame" src="" allowfullscreen allow="fullscreen"></iframe>
+  </div>
+</div>
+
+<div class="overlay" id="imgOverlay" onclick="closeImgOverlay(event)">
+  <div class="overlay-panel" onclick="event.stopPropagation()">
+    <button class="overlay-close" onclick="closeImgOverlay()">✕</button>
+    <img id="imgView" src="" alt="">
+    <button class="gallery-nav-btn prev" onclick="galleryNav(-1)">◂</button>
+    <button class="gallery-nav-btn next" onclick="galleryNav(1)">▸</button>
+    <div class="gallery-counter" id="galleryCounter"></div>
+  </div>
+</div>
+
+<button class="back-to-top" id="backToTop" title="返回顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+var portfolio = [
+  { type:'video', cat:'video', title:'联梦跳悦 · AIGC 混剪合集',    src:'https://player.xinpianchang.com/?aid=13611369&mid=NK0mw6RkaPbwW1na', cover:'作品展示 视频/公司AI作品集封面.png', sub:'品牌作品集锦' },
+  { type:'video', cat:'video', title:'PUBG 游戏投放合集',            src:'https://player.xinpianchang.com/?aid=13708184&mid=XzVJwDGNWdM7D0EZ', cover:'作品展示 视频/PUBG&联梦跳悦-合集.jpg', sub:'腾讯 · 游戏行业' },
+  { type:'video', cat:'video', title:'bilibili · AIGC 混剪合集',     src:'https://player.xinpianchang.com/?aid=13611363&mid=qd9g4rDb22E7v86Z', cover:'作品展示 视频/bilibili&联梦跳悦-AIGC作品混剪合集.png', sub:'B站平台内容' },
+  { type:'video', cat:'video', title:'环球影城 · 方言拜年',          src:'https://player.xinpianchang.com/?aid=13608164&mid=Mnp8wWg3zJrwK0lG', cover:'作品展示 视频/环球影城.png', sub:'北京环球影城' },
+  { type:'video', cat:'video', title:'88VIP 篮球少年王纪录片',       src:'https://player.xinpianchang.com/?aid=13611146&mid=yM1l43Vl21pwod2V', cover:'作品展示 视频/88VIP篮球少年王大赛纪录片.png', sub:'阿里巴巴 · 品牌纪录片' },
+  { type:'gallery', cat:'image', title:'三国·谋定天下',    cover:'三国谋定天下/TC=PRE=UA=P=2173=V01=1200_628=NS=BS=00=20251229=x=x=AI生图片=立绘=海报站位改造1.png', sub:'bilibili · 游戏宣发', gallery:['三国谋定天下/TC=PRE=UA=P=2173=V01=1200_628=NS=BS=00=20251229=x=x=AI生图片=立绘=海报站位改造1.png','三国谋定天下/TC=PRE=UA=P=2175=V01=2000628=NS=BS=00=20251229=x=x=AI生成=AI图片=多职业=最后的六职改造1.png','三国谋定天下/TC=PRE=UA=P=2177=V01=1200_628=NS=BS=00=20251229=x=x=AI生成=AI图片=立绘=请预约改造1.png','三国谋定天下/TC=PRE=UA=P=2178=V01=1200-628=NS=BS=00=20251229=x=x=AI生成=AI图片=卡牌=KOF卡牌改造1.jpg','三国谋定天下/TC=PRE=UA=P=2179=V01=1200x628=NS=BS=00=20251229=x=x=AI生成=AI图片=立绘=大透视预约改造.jpg'] },
+  { type:'gallery', cat:'image', title:'CapCut',            cover:'CapCut/1方.png', sub:'字节跳动 · 素材设计', gallery:['CapCut/1方.png','CapCut/2方.png','CapCut/3方.png','CapCut/09-4_5.png'] },
+  { type:'gallery', cat:'image', title:'TikTok',            cover:'TikTok/1.1-1910_1000.png', sub:'字节跳动 · 全球化素材', gallery:['TikTok/1.1-1910_1000.png','TikTok/1.12-1910_1000.png','TikTok/2.1.png','TikTok/2.2.jpg','TikTok/2.3.jpg','TikTok/2.4.png','TikTok/2.5.png','TikTok/2.png','TikTok/ED sheeran.png','TikTok/ILLIT UG-英.png','TikTok/ILLIT UG-韩.png','TikTok/TWS.jpg'] },
+  { type:'gallery', cat:'image', title:'CiCi',              cover:'CiCi/多功能2横.png', sub:'品牌视觉设计', gallery:['CiCi/多功能2横.png','CiCi/情感1横.jpg'] },
+  { type:'gallery', cat:'image', title:'周杰伦 × 抖音',      cover:'周杰伦&抖音/1.png', sub:'抖音 · 明星合作', gallery:['周杰伦&抖音/1.png','周杰伦&抖音/2.png','周杰伦&抖音/3.png','周杰伦&抖音/4.png','周杰伦&抖音/5.png','周杰伦&抖音/6.png','周杰伦&抖音/7.png','周杰伦&抖音/8.png'] },
+  { type:'gallery', cat:'image', title:'环球影城',           cover:'环球/2025环球1.jpg', sub:'北京环球影城', gallery:['环球/2025环球1.jpg','环球/2025环球2.jpg','环球/2025环球3.jpg','环球/2025环球4.jpg','环球/2025环球5.jpg','环球/2025环球6.jpg','环球/2025环球7.jpg','环球/2025环球8.jpg','环球/2025环球9.jpg','环球/2025环球10.jpg','环球/2025环球11.jpg','环球/2025环球12.jpg','环球/2025环球13.jpg','环球/2025环球15.jpg','环球/2025环球17.jpg','环球/2025环球19.jpg','环球/2025环球20.jpg','环球/2025环球22.jpg'] },
+  { type:'gallery', cat:'image', title:'小红书',             cover:'小红书/1.jpg', sub:'品牌视觉设计', gallery:['小红书/1.jpg','小红书/2.jpg','小红书/3.jpg','小红书/4.jpg','小红书/5.jpg','小红书/6.jpg','小红书/7.jpg','小红书/8.jpg'] }
+];
+
+var galleryItems = [], galleryIndex = 0;
+
+function renderGrid(filter) {
+  var grid = document.getElementById('worksGrid');
+  var videoItems = filter === 'image' ? [] : portfolio.filter(function(p) { return p.cat === 'video'; });
+  var imageItems = filter === 'video' ? [] : portfolio.filter(function(p) { return p.cat === 'image'; });
+  if (!videoItems.length && !imageItems.length) { grid.innerHTML = '<div class="empty-state">暂无作品</div>'; return; }
+
+  var html = '';
+  if (videoItems.length) {
+    html += '<div class="works-section-label">Video · 视频作品</div><div class="works-card-row">';
+    html += videoItems.map(function(item) {
+      return '<div class="work-card glass-panel glow-top-bar card-lift" onclick="openVideo(\'' + item.src + '\')"><div class="work-card-img-wrap">'
+        + (item.cover ? '<img src="' + item.cover + '" alt="' + item.title + '" loading="lazy">' : '')
+        + '<div class="work-card-img-text"><h3>' + item.title + '</h3><div class="work-card-sub">' + (item.sub || '') + '</div></div><div class="work-card-badge">▶ 播放</div></div></div>';
+    }).join('');
+    html += '</div>';
+  }
+  if (imageItems.length) {
+    html += '<div class="works-section-label">Image · 平面作品</div><div class="works-card-row">';
+    html += imageItems.map(function(item, i) {
+      var total = item.gallery ? item.gallery.length : 0;
+      return '<div class="work-card glass-panel glow-top-bar card-lift" onclick="openGallery(' + i + ')"><div class="work-card-img-wrap">'
+        + (item.cover ? '<img src="' + item.cover + '" alt="' + item.title + '" loading="lazy">' : '')
+        + '<div class="work-card-img-text"><h3>' + item.title + '</h3><div class="work-card-sub">' + (item.sub || '') + '</div></div><div class="work-card-badge">📷 ' + total + ' 张</div></div></div>';
+    }).join('');
+    html += '</div>';
+  }
+  grid.innerHTML = html;
+}
+
+function openVideo(src) { document.getElementById('videoFrame').src = src; document.getElementById('videoOverlay').classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeVideoOverlay(e) { if (e && e.target !== e.currentTarget) return; document.getElementById('videoOverlay').classList.remove('open'); document.getElementById('videoFrame').src = ''; document.body.style.overflow = ''; }
+function openGallery(idx) { var item = portfolio.filter(function(p) { return p.cat === 'image'; })[idx]; if (!item || !item.gallery) return; galleryItems = item.gallery; galleryIndex = 0; showGalleryImage(); document.getElementById('imgOverlay').classList.add('open'); document.body.style.overflow = 'hidden'; }
+function showGalleryImage() { document.getElementById('imgView').src = galleryItems[galleryIndex]; document.getElementById('galleryCounter').textContent = (galleryIndex + 1) + ' / ' + galleryItems.length; }
+function galleryNav(dir) { if (!galleryItems.length) return; galleryIndex = (galleryIndex + dir + galleryItems.length) % galleryItems.length; showGalleryImage(); }
+function closeImgOverlay(e) { if (e && e.target !== e.currentTarget) return; document.getElementById('imgOverlay').classList.remove('open'); document.body.style.overflow = ''; }
+
+// Tab switcher
+document.querySelectorAll('#worksTabs .works-tab').forEach(function(tab) {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('#worksTabs .works-tab').forEach(function(t) { t.classList.remove('active'); });
+    tab.classList.add('active');
+    renderGrid(tab.dataset.filter);
+  });
+});
+
+var btt = document.getElementById('backToTop');
+window.addEventListener('scroll', function() { btt.classList.toggle('visible', window.scrollY > 400); }, {passive:true});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    if (document.getElementById('videoOverlay').classList.contains('open')) closeVideoOverlay();
+    if (document.getElementById('imgOverlay').classList.contains('open')) closeImgOverlay();
+  }
+  if (document.getElementById('imgOverlay').classList.contains('open')) {
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); galleryNav(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); galleryNav(1); }
+  }
+});
+
+renderGrid('all');
+</script>
+</body>
+</html>

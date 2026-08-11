@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -56,7 +56,10 @@
 <nav class="nav">
   <div class="nav-inner">
     <a href="#" class="nav-logo"><img src="logo.png" alt="联梦跳悦"></a>
-    <ul class="nav-links">
+    <button class="nav-hamburger" id="navHamburger" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
       <li class="nav-dropdown">
         <span class="nav-dropdown-trigger">联梦概况 <span class="nav-arrow">▾</span></span>
         <div class="nav-dropdown-menu">
@@ -79,6 +82,7 @@
       <li><a href="#faq">常见问题</a></li>
     </ul>
     <a href="#contact" class="nav-cta">合作咨询</a>
+    <a href="#contact" class="nav-cta-mobile" id="navMobileCta" style="display:none">合作咨询</a>
   </div>
 </nav>
 
@@ -130,23 +134,31 @@
       <div class="about-stats reveal-stagger">
         <div class="stat ">
           <div class="stat-icon"><img src="img/公司成立1.png" alt="公司成立"></div>
-          <div class="stat-num" data-target="2018" data-suffix="">0</div>
-          <div class="stat-label">年成立</div>
+          <div class="stat-body">
+            <div class="stat-num" data-target="2018" data-suffix="">0</div>
+            <div class="stat-label">年成立</div>
+          </div>
         </div>
         <div class="stat ">
           <div class="stat-icon"><img src="img/覆盖1.png" alt="覆盖国家"></div>
-          <div class="stat-num" data-target="60" data-suffix="+">0</div>
-          <div class="stat-label">覆盖国家</div>
+          <div class="stat-body">
+            <div class="stat-num" data-target="60" data-suffix="+">0</div>
+            <div class="stat-label">覆盖国家</div>
+          </div>
         </div>
         <div class="stat ">
           <div class="stat-icon"><img src="img/合作伙伴1.png" alt="合作伙伴"></div>
-          <div class="stat-num" data-target="300" data-suffix="+">0</div>
-          <div class="stat-label">合作品牌</div>
+          <div class="stat-body">
+            <div class="stat-num" data-target="300" data-suffix="+">0</div>
+            <div class="stat-label">合作品牌</div>
+          </div>
         </div>
         <div class="stat ">
           <div class="stat-icon"><img src="img/核心1.png" alt="核心员工"></div>
-          <div class="stat-num" data-target="20" data-suffix="+">0</div>
-          <div class="stat-label">核心员工</div>
+          <div class="stat-body">
+            <div class="stat-num" data-target="20" data-suffix="+">0</div>
+            <div class="stat-label">核心员工</div>
+          </div>
         </div>
       </div>
     </div>
@@ -162,10 +174,10 @@
   <div style="margin-top:56px">
     <div class="services-grid reveal-stagger">
       <div class="service-card glass-panel glow-top-bar card-lift" onclick="openModal('modal-brand-ad')" style="cursor:pointer">
-        <div class="service-img glow-border"><img src="公司介绍/多元化的品宣广告经验.png" alt="品宣广告"></div>
+        <div class="service-img glow-border"><img src="公司介绍/多元化的品宣广告经验.png" alt="品宣广告"><div class="service-img-text"><h3>多元化的品宣广告经验</h3></div></div>
         <div class="service-icon" style="display:none"></div>
-        <h3>多元化的品宣广告经验</h3>
         <p class="service-subtitle">9年品牌广告制作实战</p>
+
         <ul class="service-list">
           <li><strong>KA级品牌客户：</strong>字节跳动(国内/海外全线产品)、阿里巴巴(支付宝、高德地图等)、北京环球影城(中国唯二的广告代理商之一)、阿迪达斯</li>
           <li><strong>专项广告项目合作品牌超300家：</strong>麦当劳、米其林、亨氏、智己汽车、极越汽车、五羊本田、九号电动车、新希望酸奶、中国电信、智联招聘、人民网、蓝色光标、GrowingIO、平安银行、中国银行、招商银行、中信银行、建设银行</li>
@@ -173,9 +185,8 @@
         </ul>
       </div>
       <div class="service-card glass-panel glow-top-bar card-lift" onclick="openModal('modal-effect-ad')" style="cursor:pointer">
-        <div class="service-img glow-border"><img src="公司介绍/高数据的效果广告依托-02-64.png" alt="效果广告"></div>
+        <div class="service-img glow-border"><img src="公司介绍/高数据的效果广告依托-02-64.png" alt="效果广告"><div class="service-img-text"><h3>高数据的效果广告依托</h3></div></div>
         <div class="service-icon" style="display:none"></div>
-        <h3>高数据的效果广告依托</h3>
         <p class="service-subtitle">9年效果广告服务沉淀</p>
         <ul class="service-list">
           <li><strong>字节跳动</strong> — 国内全线产品 + 海外全线产品（抖音 | TikTok | 红果 | CapCut 等）</li>
@@ -189,9 +200,8 @@
         </ul>
       </div>
       <div class="service-card glass-panel glow-top-bar card-lift" onclick="openModal('modal-offline-event')" style="cursor:pointer">
-        <div class="service-img glow-border"><img src="公司介绍/高质量的线下活动积累-03.png" alt="线下活动"></div>
+        <div class="service-img glow-border"><img src="公司介绍/高质量的线下活动积累-03.png" alt="线下活动"><div class="service-img-text"><h3>高质量的线下活动积累</h3></div></div>
         <div class="service-icon" style="display:none"></div>
-        <h3>高质量的线下活动积累</h3>
         <p class="service-subtitle">9年线下活动执行实践</p>
         <ul class="service-list">
           <li><strong>核心客户：</strong>招商银行私人银行、宁波银行私人银行、字节跳动、五羊本田、人民日报、人民网、人民视频、蓝色光标、GrowingIO</li>
@@ -269,6 +279,7 @@
     <button class="filter-pill active" data-filter="all">全部</button>
     <button class="filter-pill" data-filter="video">🎬 视频</button>
     <button class="filter-pill" data-filter="image">📷 平面</button>
+    <a href="works.html" class="btn-primary btn-arrow-slide" style="margin-left:auto"><span class="btn-text">查看全部</span><span class="btn-arrow"></span></a>
   </div>
 
   <!-- 视频区：横向滚动 -->
@@ -409,19 +420,19 @@
           <div class="carousel-caption">休息区2</div>
         </div>
         <div class="carousel-slide">
-          <img src="配套设施/公司环境 压缩/休息区3.JPG" alt="休息区3">
+          <img src="配套设施/公司环境 压缩/休息区3.jpg" alt="休息区3">
           <div class="carousel-caption">休息区3</div>
         </div>
         <div class="carousel-slide">
-          <img src="配套设施/公司环境 压缩/公司会议室.JPG" alt="公司会议室">
+          <img src="配套设施/公司环境 压缩/公司会议室.jpg" alt="公司会议室">
           <div class="carousel-caption">公司会议室</div>
         </div>
         <div class="carousel-slide">
-          <img src="配套设施/公司环境 压缩/小组会议室.JPG" alt="小组会议室">
+          <img src="配套设施/公司环境 压缩/小组会议室.jpg" alt="小组会议室">
           <div class="carousel-caption">小组会议室</div>
         </div>
         <div class="carousel-slide">
-          <img src="配套设施/公司环境 压缩/老板会议间.JPG" alt="老板会议间">
+          <img src="配套设施/公司环境 压缩/老板会议间.jpg" alt="老板会议间">
           <div class="carousel-caption">老板会议间</div>
         </div>
         <div class="carousel-slide">
@@ -433,27 +444,27 @@
           <div class="carousel-caption">公司二楼2</div>
         </div>
         <div class="carousel-slide">
-          <img src="配套设施/公司环境 压缩/公司内绿化一角.JPG" alt="公司内绿化一角">
+          <img src="配套设施/公司环境 压缩/公司内绿化一角.jpg" alt="公司内绿化一角">
           <div class="carousel-caption">公司内绿化一角</div>
         </div>
         <div class="carousel-slide">
-          <img src="配套设施/公司环境 压缩/公司铭牌.JPG" alt="公司铭牌">
+          <img src="配套设施/公司环境 压缩/公司铭牌.jpg" alt="公司铭牌">
           <div class="carousel-caption">公司铭牌</div>
         </div>
         <div class="carousel-slide">
-          <img src="配套设施/公司环境 压缩/茶水间-日间.JPG" alt="茶水间-日间">
+          <img src="配套设施/公司环境 压缩/茶水间-日间.jpg" alt="茶水间-日间">
           <div class="carousel-caption">茶水间-日间</div>
         </div>
         <div class="carousel-slide">
-          <img src="配套设施/公司环境 压缩/茶水间-夜间.JPG" alt="茶水间-夜间">
+          <img src="配套设施/公司环境 压缩/茶水间-夜间.jpg" alt="茶水间-夜间">
           <div class="carousel-caption">茶水间-夜间</div>
         </div>
         <div class="carousel-slide">
-          <img src="配套设施/公司环境 压缩/日常小零食1.JPG" alt="日常小零食1">
+          <img src="配套设施/公司环境 压缩/日常小零食1.jpg" alt="日常小零食1">
           <div class="carousel-caption">日常小零食1</div>
         </div>
         <div class="carousel-slide">
-          <img src="配套设施/公司环境 压缩/日常小零食2.JPG" alt="日常小零食2">
+          <img src="配套设施/公司环境 压缩/日常小零食2.jpg" alt="日常小零食2">
           <div class="carousel-caption">日常小零食2</div>
         </div>
       </div>
@@ -474,71 +485,95 @@
     <p>全套专业摄影器材，满足各类商业拍摄需求。</p>
 
     <div class="equip-category">
-      <div class="equip-cat-title">相机 &amp; 镜头</div>
+      <div class="equip-cat-title">相机机身与镜头</div>
       <div class="equip-list">
-        <div class="equip-item"><span class="equip-dot"></span>佳能 EOS R6-2 ×2 (4K)</div>
-        <div class="equip-item"><span class="equip-dot"></span>佳能 EOS R6 二代 ×2 (4K)</div>
-        <div class="equip-item"><span class="equip-dot"></span>佳能变焦 24-70</div>
-        <div class="equip-item"><span class="equip-dot"></span>佳能变焦 70-200</div>
-        <div class="equip-item"><span class="equip-dot"></span>佳能变焦 16-35</div>
-        <div class="equip-item"><span class="equip-dot"></span>佳能定焦 16</div>
-        <div class="equip-item"><span class="equip-dot"></span>佳能定焦 35</div>
-        <div class="equip-item"><span class="equip-dot"></span>佳能定焦 45</div>
-        <div class="equip-item"><span class="equip-dot"></span>佳能定焦 50</div>
-        <div class="equip-item"><span class="equip-dot"></span>佳能定焦 85</div>
-        <div class="equip-item"><span class="equip-dot"></span>佳能定焦 100</div>
+        <div class="equip-item"><span class="equip-dot"></span>索尼 FX3A 摄影机</div>
+        <div class="equip-item"><span class="equip-dot"></span>定焦 85mm</div>
+        <div class="equip-item"><span class="equip-dot"></span>定焦 50mm</div>
+        <div class="equip-item"><span class="equip-dot"></span>变焦 35-100mm</div>
+        <div class="equip-item"><span class="equip-dot"></span>减光镜 ND ×2</div>
+        <div class="equip-item"><span class="equip-dot"></span>UV 保护镜 ×3</div>
+        <div class="equip-item"><span class="equip-dot"></span>CPL 偏振镜 ×1</div>
       </div>
     </div>
 
     <div class="equip-category">
-      <div class="equip-cat-title">稳定 &amp; 运动 &amp; 音频</div>
+      <div class="equip-cat-title">监看与存储</div>
       <div class="equip-list">
-        <div class="equip-item"><span class="equip-dot"></span>大疆稳定器 RS 4 ×2</div>
-        <div class="equip-item"><span class="equip-dot"></span>大疆运动相机 Action 5</div>
-        <div class="equip-item"><span class="equip-dot"></span>大疆无人机 DJI Flip</div>
-        <div class="equip-item"><span class="equip-dot"></span>大疆麦克风 Mic 3（一拖二）</div>
-        <div class="equip-item"><span class="equip-dot"></span>博雅麦克风（一拖四）</div>
-        <div class="equip-item"><span class="equip-dot"></span>枪麦 ×2</div>
-        <div class="equip-item"><span class="equip-dot"></span>7寸监视器 ×2</div>
-        <div class="equip-item"><span class="equip-dot"></span>对讲机 ×30组</div>
+        <div class="equip-item"><span class="equip-dot"></span>威固 ATOM A5 监视器 ×2 套</div>
+        <div class="equip-item"><span class="equip-dot"></span>相机电池 ×5 块</div>
+        <div class="equip-item"><span class="equip-dot"></span>128G 内存卡 ×2</div>
+        <div class="equip-item"><span class="equip-dot"></span>256G 内存卡 ×2</div>
+        <div class="equip-item"><span class="equip-dot"></span>高速读卡器 ×2</div>
+      </div>
+    </div>
+
+    <div class="equip-category">
+      <div class="equip-cat-title">脚架与支撑系统</div>
+      <div class="equip-list">
+        <div class="equip-item"><span class="equip-dot"></span>三脚架：中高款 ×2、中低款 ×1</div>
+        <div class="equip-item"><span class="equip-dot"></span>铝合金俯拍横臂（调节范围 48-106cm）</div>
+        <div class="equip-item"><span class="equip-dot"></span>各类灯架 / 支撑架合计 9 个</div>
+        <div class="equip-item"><span class="equip-dot"></span>配重支架</div>
+        <div class="equip-item"><span class="equip-dot"></span>棒灯专用支架 ×1</div>
+        <div class="equip-item"><span class="equip-dot"></span>2.6m 魔术腿 ×2（配套：横杆、魔术头 ×4、大力夹 ×8）</div>
+        <div class="equip-item"><span class="equip-dot"></span>配重沙袋 44×33cm ×5 个</div>
+      </div>
+    </div>
+
+    <div class="equip-category">
+      <div class="equip-cat-title">云台与稳定设备</div>
+      <div class="equip-list">
+        <div class="equip-item"><span class="equip-dot"></span>大疆 RS 4 稳定器 ×2</div>
+        <div class="equip-item"><span class="equip-dot"></span>快装板 ×2</div>
+        <div class="equip-item"><span class="equip-dot"></span>L 型竖拍板 ×3</div>
       </div>
     </div>
 
     <div class="equip-category">
       <div class="equip-cat-title">灯光设备</div>
       <div class="equip-list">
-        <div class="equip-item"><span class="equip-dot"></span>爱图仕 Aputure 艾蒙拉 300c</div>
-        <div class="equip-item"><span class="equip-dot"></span>爱图仕 Aputure 艾蒙拉 200dS ×2</div>
-        <div class="equip-item"><span class="equip-dot"></span>爱图仕 Aputure 艾蒙拉 200XS ×2</div>
-        <div class="equip-item"><span class="equip-dot"></span>南光 FC500B ×2</div>
-        <div class="equip-item"><span class="equip-dot"></span>南光 Forza 500 ×2</div>
-        <div class="equip-item"><span class="equip-dot"></span>250W LED板灯 ×6</div>
-        <div class="equip-item"><span class="equip-dot"></span>200W LED球灯 ×3</div>
-        <div class="equip-item"><span class="equip-dot"></span>1.5米灯棒 ×4</div>
-        <div class="equip-item"><span class="equip-dot"></span>0.5米灯棒 ×4</div>
+        <div class="equip-item"><span class="equip-dot"></span>爱图仕艾蒙拉 halo 600x</div>
+        <div class="equip-item"><span class="equip-dot"></span>爱图仕艾蒙拉 300c</div>
+        <div class="equip-item"><span class="equip-dot"></span>爱图仕艾蒙拉 200d S ×2</div>
+        <div class="equip-item"><span class="equip-dot"></span>爱图仕艾蒙拉 200X S</div>
+        <div class="equip-item"><span class="equip-dot"></span>南光 Forza 500</div>
+        <div class="equip-item"><span class="equip-dot"></span>南光 FC 500B</div>
+        <div class="equip-item"><span class="equip-dot"></span>平板补光灯 ×4 台</div>
+        <div class="equip-item"><span class="equip-dot"></span>棒灯：大尺寸 ×2、小尺寸 ×2（共 4 支）</div>
       </div>
     </div>
 
     <div class="equip-category">
-      <div class="equip-cat-title">灯光附件</div>
+      <div class="equip-cat-title">灯光柔光控光配件</div>
       <div class="equip-list">
-        <div class="equip-item"><span class="equip-dot"></span>爱图仕 Light Dome III 抛物线柔光箱（90深抛+格栅）</div>
-        <div class="equip-item"><span class="equip-dot"></span>爱图仕 Light Dome mini SE 视频直播补光柔光罩 ×2（55深抛+格栅）</div>
-        <div class="equip-item"><span class="equip-dot"></span>爱图仕 Aputure Light Box 65 球形柔光箱 ×2</div>
-        <div class="equip-item"><span class="equip-dot"></span>爱图仕 Aputure Light Box 45×45 方形柔光箱（+格栅）</div>
-        <div class="equip-item"><span class="equip-dot"></span>爱图仕 30×120 长条形柔光箱（+格栅）</div>
-        <div class="equip-item"><span class="equip-dot"></span>爱图仕 Aputure Barndoor 四叶遮光板 ×2</div>
-        <div class="equip-item"><span class="equip-dot"></span>爱图仕 Aputure Fresnel 2X 菲涅尔聚光变焦透镜</div>
+        <div class="equip-item"><span class="equip-dot"></span>爱图仕 Light Dome III 90cm 深抛柔光箱 + 格栅</div>
+        <div class="equip-item"><span class="equip-dot"></span>Light Dome mini SE 55 深抛柔光罩 + 格栅 ×2</div>
+        <div class="equip-item"><span class="equip-dot"></span>65cm 球形柔光箱 ×2</div>
+        <div class="equip-item"><span class="equip-dot"></span>45×45 方形柔光箱（带格栅）</div>
+        <div class="equip-item"><span class="equip-dot"></span>30×120 长条柔光箱（带格栅）</div>
+        <div class="equip-item"><span class="equip-dot"></span>四叶遮光板 Barndoor ×2</div>
+        <div class="equip-item"><span class="equip-dot"></span>Fresnel 2X 菲涅尔变焦聚光筒</div>
+        <div class="equip-item"><span class="equip-dot"></span>全套爱图仕灯光配套小件</div>
       </div>
     </div>
 
     <div class="equip-category">
-      <div class="equip-cat-title">拍摄辅助</div>
+      <div class="equip-cat-title">收音录音设备</div>
       <div class="equip-list">
-        <div class="equip-item"><span class="equip-dot"></span>6cm 洋葱滑轨</div>
-        <div class="equip-item"><span class="equip-dot"></span>3m 摇臂</div>
-        <div class="equip-item"><span class="equip-dot"></span>轨道 30m（轨道车）</div>
-        <div class="equip-item"><span class="equip-dot"></span>提词器 ×2</div>
+        <div class="equip-item"><span class="equip-dot"></span>大疆无线 Mic 麦克风</div>
+        <div class="equip-item"><span class="equip-dot"></span>机头镜头麦克风</div>
+        <div class="equip-item"><span class="equip-dot"></span>监听耳机</div>
+      </div>
+    </div>
+
+    <div class="equip-category">
+      <div class="equip-cat-title">轨道、摇臂与辅助拍摄</div>
+      <div class="equip-list">
+        <div class="equip-item"><span class="equip-dot"></span>摄影摇臂</div>
+        <div class="equip-item"><span class="equip-dot"></span>拍摄滑轨</div>
+        <div class="equip-item"><span class="equip-dot"></span>提词器（大号 + 小号 1 套）</div>
+        <div class="equip-item"><span class="equip-dot"></span>反光板 ×5 块</div>
       </div>
     </div>
   </div>

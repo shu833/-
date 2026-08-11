@@ -31,7 +31,7 @@
     keywords: ['品牌营销', '内容创作', 'AI优化', '数字广告', '短视频', '社交媒体', '电商转化', 'SEO策略']
   };
 
-  var LOGO_BASE = '../素材/GEO二级页面/logo/';
+  var LOGO_BASE = '../GEO二级页面/logo/';
   var hasRendered = false;
 
   // ── 工具函数 ──
